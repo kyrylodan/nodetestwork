@@ -1,0 +1,7 @@
+export enum PermissionEnum {
+    CREATE_CAR = "CREATE_CAR",
+    EDIT_CAR = "EDIT_CAR",
+    VIEW_STATISTICS = "VIEW_STATISTICS",
+    BAN_USER = "BAN_USER",
+    MANAGE_USERS = "MANAGE_USERS",
+}
