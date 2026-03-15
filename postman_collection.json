@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "AutoRia Clone API",
+    "_postman_id": "auto-ria-full-collection",
+    "description": "Повна Postman колекція для NodeTestWork",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Sign Up",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"Kyrylo\"\n}"
+            },
+            "url": {"raw": "http://localhost:5000/sign-up","protocol":"http","host":["localhost"],"port":"5000","path":["sign-up"]}
+          }
+        },
+        {
+          "name": "Sign In",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode":"raw","raw":"{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"},
+            "url":{"raw":"http://localhost:5000/sign-in","protocol":"http","host":["localhost"],"port":"5000","path":["sign-in"]}
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Authorization","value":"Bearer <token>"}],
+            "url":{"raw":"http://localhost:5000/logout","protocol":"http","host":["localhost"],"port":"5000","path":["logout"]}
+          }
+        },
+        {
+          "name": "Logout All",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Authorization","value":"Bearer <token>"}],
+            "url":{"raw":"http://localhost:5000/logout-all","protocol":"http","host":["localhost"],"port":"5000","path":["logout-all"]}
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "url":{"raw":"http://localhost:5000/refresh","protocol":"http","host":["localhost"],"port":"5000","path":["refresh"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "item":[
+        {
+          "name":"Upgrade to Premium",
+          "request":{
+            "method":"POST",
+            "header":[{"key":"Authorization","value":"Bearer <token>"}],
+            "url":{"raw":"http://localhost:5000/upgrade","protocol":"http","host":["localhost"],"port":"5000","path":["upgrade"]}
+          }
+        }
+      ]
+    },
+    {
+      "name":"User",
+      "item":[
+        {
+          "name":"Get My Profile",
+          "request":{
+            "method":"GET",
+            "header":[{"key":"Authorization","value":"Bearer <token>"}],
+            "url":{"raw":"http://localhost:5000/me","protocol":"http","host":["localhost"],"port":"5000","path":["me"]}
+          }
+        },
+        {
+          "name":"Update My Profile",
+          "request":{
+            "method":"PATCH",
+            "header":[{"key":"Authorization","value":"Bearer <token>"},{"key":"Content-Type","value":"application/json"}],
+            "body":{"mode":"raw","raw":"{\n  \"name\": \"Updated Name\"\n}"},
+            "url":{"raw":"http://localhost:5000/me","protocol":"http","host":["localhost"],"port":"5000","path":["me"]}
+          }
+        },
+        {
+          "name":"Delete My Account",
+          "request":{
+            "method":"DELETE",
+            "header":[{"key":"Authorization","value":"Bearer <token>"}],
+            "url":{"raw":"http://localhost:5000/me","protocol":"http","host":["localhost"],"port":"5000","path":["me"]}
+          }
+        }
+      ]
+    },
+    {
+      "name":"Brand Requests",
+      "item":[
+        {
+          "name":"Create Brand Request",
+          "request":{
+            "method":"POST",
+            "header":[{"key":"Content-Type","value":"application/json"}],
+            "body":{"mode":"raw","raw":"{\n  \"brandName\": \"Toyota\"\n}"},
+            "url":{"raw":"http://localhost:5000/brand-request","protocol":"http","host":["localhost"],"port":"5000","path":["brand-request"]}
+          }
+        }
+      ]
+    },
+    {
+      "name":"Cars",
+      "item":[
+        {
+          "name":"Create Car",
+          "request":{
+            "method":"POST",
+            "header":[{"key":"Content-Type","value":"application/json"}],
+            "body":{"mode":"raw","raw":"{\n  \"brandId\":\"<brandId>\",\n  \"modelId\":\"<modelId>\",\n  \"description\":\"My car\",\n  \"originalPrice\":10000,\n  \"originalCurrency\":\"USD\",\n  \"_userId\":\"<userId>\"\n}"},
+            "url":{"raw":"http://localhost:5000/","protocol":"http","host":["localhost"],"port":"5000","path":[""]}
+          }
+        },
+        {
+          "name":"Update Car",
+          "request":{
+            "method":"PATCH",
+            "header":[{"key":"Authorization","value":"Bearer <token>"},{"key":"Content-Type","value":"application/json"}],
+            "body":{"mode":"raw","raw":"{\n  \"description\": \"Updated description\"\n}"},
+            "url":{"raw":"http://localhost:5000/<carId>","protocol":"http","host":["localhost"],"port":"5000","path":["<carId>"]}
+          }
+        },
+        {
+          "name":"Upload Photos",
+          "request":{
+            "method":"POST",
+            "header":[],
+            "body":{"mode":"formdata","formdata":[{"key":"photos","type":"file","src":"<file_path>"}]},
+            "url":{"raw":"http://localhost:5000/<carId>/photos","protocol":"http","host":["localhost"],"port":"5000","path":["<carId>","photos"]}
+          }
+        },
+        {
+          "name":"Delete Photo",
+          "request":{
+            "method":"DELETE",
+            "header":[],
+            "body":{"mode":"raw","raw":"{\n  \"photoUrl\": \"<photo_url>\"\n}"},
+            "url":{"raw":"http://localhost:5000/<carId>/photos","protocol":"http","host":["localhost"],"port":"5000","path":["<carId>","photos"]}
+          }
+        },
+        {
+          "name":"Get Statistics",
+          "request":{
+            "method":"GET",
+            "header":[],
+            "url":{"raw":"http://localhost:5000/<carId>/statistics?userId=<userId>","protocol":"http","host":["localhost"],"port":"5000","path":["<carId>","statistics"],"query":[{"key":"userId","value":"<userId>"}]}
+          }
+        },
+        {
+          "name":"Check Brand & Model",
+          "request":{
+            "method":"POST",
+            "header":[{"key":"Content-Type","value":"application/json"}],
+            "body":{"mode":"raw","raw":"{\n  \"brandName\":\"Toyota\",\n  \"modelName\":\"Camry\"\n}"},
+            "url":{"raw":"http://localhost:5000/check-brand-model","protocol":"http","host":["localhost"],"port":"5000","path":["check-brand-model"]}
+          }
+        },
+        {
+          "name":"Add View",
+          "request":{
+            "method":"POST",
+            "header":[],
+            "body":{"mode":"raw","raw":"{}"},
+            "url":{"raw":"http://localhost:5000/<carId>/view","protocol":"http","host":["localhost"],"port":"5000","path":["<carId>","view"]}
+          }
+        }
+      ]
+    },
+    {
+      "name":"Car Moderation",
+      "item":[
+        {
+          "name":"Mark as Fail",
+          "request":{
+            "method":"POST",
+            "header":[],
+            "body":{"mode":"raw","raw":"{}"},
+            "url":{"raw":"http://localhost:5000/<carId>/fail","protocol":"http","host":["localhost"],"port":"5000","path":["<carId>","fail"]}
+          }
+        }
+      ]
+    }
+  ]
+}
